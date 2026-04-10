@@ -1,0 +1,219 @@
+/* 全局样式 */
+.main {
+    background-color: #f0fdf4; /* 浅绿背景 */
+}
+.stApp {
+    max-width: 100% !important;
+    padding: 0rem 2rem;
+}
+/* 标题栏 */
+.header-container {
+    background: linear-gradient(135deg, #16a34a, #22c55e); /* 绿色渐变 */
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.header-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.header-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+/* 侧边栏样式 */
+.sidebar-content {
+    background-color: #ecfdf5 !important; /* 淡绿色侧边栏 */
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin: 0.3rem 0;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #ecfdf5;
+    color: #065f46; /* 深绿色文字 */
+}
+.nav-button:hover {
+    background-color: #22c55e; /* hover亮绿色 */
+    color: white !important;
+}
+.nav-button.active {
+    background-color: #16a34a; /* 选中深绿色 */
+    color: white !important;
+}
+/* 卡片样式 */
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 1.5rem;
+    height: 100%;
+}
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #16a34a; /* 绿色标题 */
+    margin-bottom: 1rem;
+    border-left: 4px solid #22c55e; /* 绿色左侧边框 */
+    padding-left: 0.8rem;
+}
+/* 数据指标样式 */
+.metric-card {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0); /* 浅绿色渐变卡片 */
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #16a34a; /* 绿色数值 */
+    margin: 0.5rem 0;
+}
+.metric-label {
+    font-size: 0.9rem;
+    color: #065f46; /* 深绿色标签 */
+}
+/* 按钮样式 */
+.stButton>button {
+    background-color: #22c55e; /* 绿色按钮 */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.stButton>button:hover {
+    background-color: #16a34a; /* 深绿色hover */
+    transform: translateY(-2px);
+}
+/* 加载状态样式 */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+/* 空数据提示样式 */
+.empty-data-tip {
+    text-align: center;
+    padding: 2rem;
+    color: #065f46; /* 深绿色提示文字 */
+}
+/* 对话框样式 */
+.chat-container {
+    background-color: #f7fee7; /* 淡黄绿色聊天背景 */
+    border-radius: 8px;
+    padding: 1rem;
+    height: 400px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    border: 1px solid #dcfce7; /* 浅绿色边框 */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.message-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin: 0.5rem 0;
+}
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.user-avatar {
+    background-color: #22c55e; /* 绿色用户头像 */
+    color: white;
+}
+.ai-avatar {
+    background-color: #16a34a; /* 深绿色AI头像 */
+    color: white;
+}
+.message-content {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    max-width: calc(100% - 40px);
+}
+.user-message {
+    background-color: #bbf7d0; /* 浅绿色用户消息 */
+    text-align: left;
+    align-self: flex-end;
+}
+.ai-message {
+    background-color: #dcfce7; /* 淡绿色AI消息 */
+    text-align: left;
+    align-self: flex-start;
+}
+.message-input {
+    display: flex;
+    gap: 0.5rem;
+}
+/* 彻底移除对话框上方的所有空白 */
+div.element-container:has(> div.chat-container),
+div.stMarkdown:has(> div.chat-container),
+div.widget-input:has(> div.chat-container) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+div:has(> div.chat-container) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+[data-testid="stVerticalBlock"] div:has(> div.chat-container) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+/* 修复Streamlit默认容器样式 */
+.block-container {
+    padding-top: 1rem;
+}
+/* 简历分析结果样式 */
+.resume-analysis-card {
+    background-color: #f0fdf4; /* 浅绿色简历分析卡片 */
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin: 0.8rem 0;
+    border-left: 4px solid #16a34a; /* 深绿色左侧边框 */
+}
+.match-score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #16a34a; /* 绿色匹配分数 */
+    text-align: center;
+    margin: 1rem 0;
+}
+.weak-point {
+    color: #dc2626;
+    font-weight: 500;
+}
+.optimize-keyword {
+    background-color: #bbf7d0; /* 浅绿色关键词标签 */
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    margin: 0.2rem;
+    display: inline-block;
+    color: #065f46; /* 深绿色文字 */
+}
